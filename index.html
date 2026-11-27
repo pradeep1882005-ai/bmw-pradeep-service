@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW Pradeep Service Centre | M-Performance Care</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: #05070c;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* BMW M-Sport Top Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 16px 24px;
+      background: rgba(5, 7, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .m-stripes {
+      display: flex;
+      height: 18px;
+      transform: skewX(-20deg);
+    }
+    .s1 { width: 6px; background: #009ada; }
+    .s2 { width: 6px; background: #1c3f94; }
+    .s3 { width: 6px; background: #e1251b; }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-cta {
+      background: #009ada;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      background: radial-gradient(circle at center, rgba(0, 154, 218, 0.18) 0%, #05070c 72%);
+    }
+
+    .tag {
+      border: 1px solid rgba(0, 154, 218, 0.5);
+      background: rgba(0, 154, 218, 0.12);
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      max-width: 520px;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 26px;
+    }
+
+    .scroll-cue {
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* 3D Scroll Track */
+    .track-3d {
+      height: 360vh;
+      position: relative;
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* HUD Overlay on 3D Canvas */
+    .hud-header {
+      position: absolute;
+      top: 82px;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-header h3 {
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hud-header p {
+      font-size: 0.85rem;
+      color: #38bdf8;
+    }
+
+    /* Service Info Cards (Appear when exploded) */
+    .info-cards {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 850px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (min-width: 768px) {
+      .info-cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: rgba(10, 15, 26, 0.88);
+      border: 1px solid rgba(0, 154, 218, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .card h4 {
+      color: #38bdf8;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      line-height: 1.3;
+    }
+
+    /* Booking Section */
+    .booking {
+      padding: 70px 20px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .booking-box {
+      background: #0b101b;
+      border: 1px solid rgba(0, 154, 218, 0.3);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .booking-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .booking-box p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      background: #05070c;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #009ada;
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #009ada, #1c3f94);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+      font-size: 0.8rem;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">
+      <div class="m-stripes">
+        <div class="s1"></div>
+        <div class="s2"></div>
+        <div class="s3"></div>
+      </div>
+      <h1>BMW PRADEEP SERVICE</h1>
+    </div>
+    <a href="#book" class="nav-cta">Book Service</a>
+  </nav>
+
+  <section class="hero">
+    <div class="tag">M-PERFORMANCE DIAGNOSTICS</div>
+    <h2>BMW M4 Precision<br />3D Service Experience</h2>
+    <p>Authorized-grade engine tuning, M-Carbon brake service, and full chassis diagnostics by Pradeep Service Centre.</p>
+    <div class="scroll-cue">↓ Scroll down to inspect 3D BMW M4 parts ↓</div>
+  </section>
+
+  <!-- 3D Scroll Animation Section -->
+  <section class="track-3d" id="track3d">
+    <div class="sticky-viewport">
+      <div class="hud-header">
+        <h3>3D M4 Hardware Breakdown</h3>
+        <p id="hud-status">Scroll down to explode BMW M4 components</p>
+      </div>
+
+      <div id="canvas-container"></div>
+
+      <div class="info-cards" id="infoCards">
+        <div class="card">
+          <h4>1. Carbon Roof & Aero</h4>
+          <p>Body alignment, PPF & ceramic coating</p>
+        </div>
+        <div class="card">
+          <h4>2. S58 Twin-Turbo</h4>
+          <p>Oil service, ECU tuning & cooling check</p>
+        </div>
+        <div class="card">
+          <h4>3. M-Chassis Frame</h4>
+          <p>Suspension, steering & sensor calibration</p>
+        </div>
+        <div class="card">
+          <h4>4. M-Sport Wheels</h4>
+          <p>Carbon brake pads & 3D wheel alignment</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Booking -->
+  <section class="booking" id="book">
+    <div class="booking-box">
+      <h3>Schedule Your BMW Service</h3>
+      <p>Book a priority service slot directly with Pradeep Service Centre on WhatsApp.</p>
+      <div class="inputs">
+        <input type="text" id="ownerName" placeholder="Owner Name" />
+        <input type="text" id="carModel" placeholder="BMW Model (e.g., BMW M4, 330i, X5)" />
+        <select id="serviceType">
+          <option value="General Periodic Maintenance">General Periodic Maintenance</option>
+          <option value="Engine & Twin-Turbo Diagnostics">Engine & Twin-Turbo Diagnostics</option>
+          <option value="Brake Pads & Suspension Service">Brake Pads & Suspension Service</option>
+          <option value="AC, Electrical & ECU Coding">AC, Electrical & ECU Coding</option>
+        </select>
+      </div>
+      <button class="btn-wa" onclick="bookService()">Book Slot via WhatsApp</button>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BMW Pradeep Service Centre • Luxury & Performance Car Specialists
+  </footer>
+
+  <!-- Three.js 3D Library -->
+  <script src="https://cloudflare.com"></script>
+  <script>
+    const container = document.getElementById("canvas-container");
+    const scene = new THREE.Scene();
+
+    // Camera setup
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(5.5, 3.2, 6.5);
+    camera.lookAt(0, 0.5, 0);
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    // Lighting (Showroom Studio Lights)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambientLight);
+
+    const blueLight = new THREE.DirectionalLight(0x009ada, 2);
+    blueLight.position.set(5, 8, 5);
+    scene.add(blueLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    rimLight.position.set(-5, 4, -5);
+    scene.add(rimLight);
+
+    // Materials (BMW Isle of Man Green / M-Blue Metallic & Carbon)
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0077b6, metalness: 0.75, roughness: 0.25 });
+    const carbonMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.4, roughness: 0.5 });
+    const engineMat = new THREE.MeshStandardMaterial({ color: 0xe1251b, metalness: 0.8, roughness: 0.2 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.2 });
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+    const glowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+    // Main Car Group
